@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # uv index of the current time
 # $1 is to specify the hour of the day
