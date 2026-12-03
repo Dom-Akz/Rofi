@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+# uv index of the day
+
+declare -r LAT=$(curl -s https://ipinfo.io/loc | cut -d, -f1)
+declare -r LONG=$(curl -s https://ipinfo.io/loc | cut -d, -f2)
+
+curl -s "https://api.openuv.io/api/v1/uv?lat=$LAT&lng=$LONG" \
+	-H "x-access-token: openuv-7c1arrmc4m8jk3-io" |
+	jq '.result | {uv: .uv, max_uv: .uv_max, max_time: .uv_max_time}'
