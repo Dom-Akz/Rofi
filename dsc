@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+
+# calculate the change is disk (first run: current space disk, second run: print disk change)
+
+file="$HOME/.local/share/cdc"
+
+if [ ! -f "$file" ] || [ ! -s "$file" ]; then
+	prev=$(df -B M /dev/nvme0n1p2 | awk '{printf $3}' | tr -d -c '0-9')
+	echo "$prev" >$file
+else
+	curr=$(df -B M /dev/nvme0n1p2 | awk '{printf $3}' | tr -d -c '0-9')
+	prev=$(cat $file)
+	res=$((curr - prev))
+	if [[ ${res#-} -ge 1000 ]]; then
+		res=$((res / 1000))
+		printf "change in disk space is: %'dG" $res
+	else
+		printf "change in disk space is: %'dM" "$res"
+	fi
+	rm "$file"
+fi
