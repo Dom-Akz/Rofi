@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+
+# move to the first non active (no window open) workspace
+
+active_workspaces=$(hyprctl workspaces -j | jq ".[].id" | sort) # list of all active workspaces (ex: 1 2 3)
+
+if [[ "$(echo "$active_workspaces" | head -n 1)" -ne 1 ]]; then # workspace 1 is empty so we stop here
+	hyprctl dispatch -q "hl.dsp.focus({ workspace = "1" })"
+	exit 0
+fi
+for i in $active_workspaces; do
+	mp=$((i + 1))
+	$(echo "$active_workspaces" | grep -qwc "$mp")
+	if [[ $? -ne 0 ]]; then # workspace is not present in the list so u move to it with $mp
+		break
+	fi
+done
+hyprctl dispatch -q "hl.dsp.focus({ workspace = "$mp" })"
