@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+
+p wallpapers.sh | grep "bash" | awk '{printf "%s ", $2}' | xargs -r kill
+caelestia wallpaper -f ~/Pictures/Wallpapers/MR_WALL/"Valley of Dreams.png"

@@ -74,13 +74,12 @@ log-to-file() {
 	else
 		local dir="$1"
 		local curr_wall="$2" # if the default wall
-		local -n arr=$3      # using the original array
 
 		local msg="[ERROR] NO MESSAGES WAS FOUND (hint: stop this instance and delete:
 		/tmp/wallpaper_state.txt, /tmp/wallpaper_list.txt)"
 
 		# check if the array is not empty
-		[[ "${#arr[@]}" -gt 0 ]] && msg=$(printf "%s\n" "${arr[@]}") # joined the array into a string
+		[[ "${#info[@]}" -gt 0 ]] && msg=$(printf "%s\n" "${info[@]}") # joined the array into a string
 		echo -e "\n[$(date)]\nWallpapers Directory: "$dir"\nCurrent Wallpaper: "$curr_wall"\n$msg" >>"$LOG_"
 	fi
 }
@@ -198,7 +197,7 @@ while true; do
 
 	caelestia wallpaper -N -f "$IMG" >/dev/null 2>&1 # set the wallpaper
 	$(upscale.sh "$IMG")                             # check if the image is upscale (no need to check if the script exist or not)
-	log-to-file $WALL_DIR $current_image info        # this call dose not create a copy so the function use the original array
+	log-to-file $WALL_DIR $current_image             # this call dose not create a copy so the function use the original array
 	info=()                                          # reinit so that array flush every time we log the info to file
 	sleep 350
 
