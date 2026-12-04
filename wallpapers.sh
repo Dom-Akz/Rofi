@@ -89,15 +89,15 @@ init_wallpaper_list() {
 	echo "0" >"$STATE_FILE"
 }
 
-# rule: check if there is instance running
-ins=$(pgrep -fc "$HOME/.local/bin/Wallpapers.sh")
-echo "$ins"
-if [ $ins -gt 1 ]; then
+# init
+
+# if there is a instance running do not continue
+in=$(ps aux | grep "wallpapers.sh" | grep "bash" | wc -l)
+if [[ "$in" -gt 2 ]]; then
 	notify-send -a Wallpapers -i wallpaper-icon -u critical "Error" "Stop all the others instancs befor running new one"
 	exit 1
 fi
 
-# init:
 # send notification to the user
 notify-send -a Wallpapers -i wallpaper-icon -u low "Info" "Starting the Walpapers app..."
 avg=0
