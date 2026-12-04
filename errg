@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
 
-p wallpapers.sh | grep "bash" | awk '{printf "%s ", $2}' | xargs -r kill
+pid=$(ps aux | grep "wallpapers.sh" | grep "bash" | awk '{printf "%s ", $2}')
+if [[ ! -z $pid ]]; then
+	echo "$pid"
+	notify-send -a Wallpapers -i wallpaper-icon -u low "Closing the wallpaper app..."
+	echo $pid | xargs -r kill
+	systemctl --user stop Wallpapers.service
+fi
 caelestia wallpaper -f ~/Pictures/Wallpapers/MR_WALL/"Valley of Dreams.png"
