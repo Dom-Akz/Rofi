@@ -7,4 +7,4 @@ if [[ ! -z $pid ]]; then
 	echo $pid | xargs -r kill
 	systemctl --user stop Wallpapers.service
 fi
-caelestia wallpaper -f ~/Pictures/Wallpapers/MR_WALL/"Valley of Dreams.png"
+caelestia wallpaper -f ~/Pictures/WALL/walls/nature.png
