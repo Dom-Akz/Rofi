@@ -87,6 +87,7 @@ log-to-file() {
 init_wallpaper_list() {
 	find "$1" -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" -o -iname "*.webm" -o -iname "*.mp4" \) | shuf >"$LIST_FILE"
 	echo "0" >"$STATE_FILE"
+	notify-send -a Wallpapers -i wallpaper-icon -u low "Wallpaper directory changed to:" "$1"
 }
 
 # init
@@ -99,7 +100,7 @@ if [[ "$in" -gt 2 ]]; then
 fi
 
 # send notification to the user
-notify-send -a Wallpapers -i wallpaper-icon -u low "Info" "Starting the Walpapers app..."
+notify-send -a Wallpapers -i wallpaper-icon -u low "Starting the Walpapers app..."
 avg=0
 fm=0
 last_run=0
@@ -153,7 +154,6 @@ while true; do
 	if [[ $avg -eq 0 && $fm -eq 0 ]]; then
 		# every hour
 		if [ $((current_time - last_run)) -ge 3600 ]; then
-
 			tm_day=$(timeofday)
 			last_run=$current_time
 			tmp_walldir="$WALL_DIR"
